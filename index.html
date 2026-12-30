@@ -688,6 +688,137 @@ body.mode-a2 .qd-vchip.active{background:#0f766e;border-color:#0f766e}
   background:#fffbeb;border:1px solid #fde68a;color:#92400e;font-size:12px;line-height:1.55;
 }
 
+/* ==================== V6.3: A1 Flashcard Rapid Vocab ("不背单词" Mode) ==================== */
+.vf-wrap{max-width:760px;margin:0 auto}
+.vf-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.vf-head h1{margin:2px 0 0;font-size:clamp(22px,3vw,28px);letter-spacing:-.5px;color:#0f172a}
+.vf-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.vf-stat{
+  background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:12px 10px;text-align:center;
+  box-shadow:0 3px 10px rgba(15,23,42,.03);
+}
+.vf-stat b{display:block;font-size:22px;line-height:1.15;letter-spacing:-.5px}
+.vf-stat small{display:block;font-size:11px;color:#64748b;font-weight:750;margin-top:2px}
+.vf-stat.kill b{color:#64748b}
+.vf-stat.know b{color:#059669}
+.vf-stat.weak b{color:#dc2626}
+.vf-stat.new b{color:#4f46e5}
+
+.vf-setup{
+  background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:18px 20px;
+  box-shadow:0 8px 24px rgba(15,23,42,.04);display:grid;gap:13px;
+}
+.vf-opt-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.vf-opt-label{font-size:12px;font-weight:850;color:#475569;min-width:64px}
+.vf-toggle{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;
+  border:1.5px solid #dbe2ef;background:#f8fafc;font-size:12px;font-weight:750;color:#334155;cursor:pointer;
+}
+.vf-toggle.on{background:#fef3c7;border-color:#f59e0b;color:#92400e}
+
+.vf-prog-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;
+  font-size:12px;font-weight:800;color:#475569;flex-wrap:wrap;
+}
+.vf-prog-track{height:8px;border-radius:99px;background:#e6ebf5;overflow:hidden;margin-bottom:16px}
+.vf-prog-track>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#4f46e5,#10b981);transition:width .25s ease}
+
+.vf-card{
+  background:#fff;border:1px solid #e2e8f0;border-radius:24px;
+  padding:22px 24px 24px;box-shadow:0 14px 36px rgba(15,23,42,.07);
+  min-height:360px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;
+}
+.vf-card-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.vf-dots{display:inline-flex;align-items:center;gap:5px;margin-right:8px}
+.vf-dot{width:8px;height:8px;border-radius:50%;background:#e2e8f0;display:inline-block}
+.vf-dot.on{background:#10b981}
+.vf-dot.warn{background:#f59e0b}
+.vf-kill-btn{
+  border:1px solid #dbe2ef;background:#f8fafc;color:#475569;border-radius:999px;
+  padding:4px 10px;font-size:11.5px;font-weight:800;cursor:pointer;
+}
+.vf-kill-btn:hover{background:#fee2e2;border-color:#fca5a5;color:#991b1b}
+
+.vf-center{text-align:center;padding:18px 8px 8px}
+.vf-word{
+  font-size:clamp(30px,5.2vw,46px);font-weight:900;letter-spacing:-.8px;line-height:1.22;
+  color:#0f172a;word-break:break-word;
+}
+.vf-word .art-der{color:#2563eb;font-weight:800}
+.vf-word .art-die{color:#e11d48;font-weight:800}
+.vf-word .art-das{color:#059669;font-weight:800}
+.vf-art-legend{
+  display:flex;justify-content:center;gap:12px;font-size:11px;font-weight:750;color:#64748b;margin-top:8px;
+}
+.vf-ipa{font-size:14px;color:#64748b;margin-top:8px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+
+.vf-reveal{
+  margin-top:16px;padding:16px 18px;border-radius:16px;
+  background:#f8faff;border:1px solid #dce6f7;text-align:left;
+}
+.vf-reveal.know{background:#f0fdf4;border-color:#bbf7d0}
+.vf-reveal.fuzzy{background:#fffbeb;border-color:#fde68a}
+.vf-reveal.forgot{background:#fef2f2;border-color:#fecaca}
+.vf-zh{font-size:clamp(20px,3vw,26px);font-weight:900;color:#0f172a;line-height:1.3}
+.vf-meta{font-size:13px;color:#475569;margin-top:6px;line-height:1.5}
+.vf-requeue-badge{
+  display:inline-block;margin-top:8px;font-size:11.5px;font-weight:800;
+  padding:3px 9px;border-radius:999px;background:rgba(15,23,42,.06);color:#334155;
+}
+
+.vf-act-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.vf-act{
+  border:none;border-radius:16px;padding:14px 10px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  font-weight:900;font-size:15px;transition:transform .1s ease,filter .12s ease;
+}
+.vf-act:active{transform:scale(.97)}
+.vf-act small{font-size:11px;font-weight:700;opacity:.82}
+.vf-act.know{background:#dcfce7;color:#166534;box-shadow:0 3px 0 #86efac}
+.vf-act.fuzzy{background:#fef3c7;color:#92400e;box-shadow:0 3px 0 #fcd34d}
+.vf-act.forgot{background:#fee2e2;color:#991b1b;box-shadow:0 3px 0 #fca5a5}
+.vf-next-row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+
+.vf-mc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.vf-mc-btn{
+  border:1.5px solid #dbe2ef;background:#fff;border-radius:15px;padding:15px 14px;
+  text-align:left;cursor:pointer;font-size:14.5px;font-weight:750;color:#1e293b;
+  display:flex;align-items:flex-start;gap:9px;line-height:1.35;transition:.12s;
+}
+.vf-mc-btn:hover:not(:disabled){border-color:#6366f1;background:#f5f7ff}
+.vf-mc-btn .k{
+  flex-shrink:0;width:22px;height:22px;border-radius:7px;background:#eef2ff;color:#3730a3;
+  font-size:11.5px;font-weight:900;display:grid;place-items:center;
+}
+.vf-mc-btn.ok{border-color:#10b981;background:#ecfdf5;color:#065f46}
+.vf-mc-btn.ok .k{background:#10b981;color:#fff}
+.vf-mc-btn.bad{border-color:#ef4444;background:#fef2f2;color:#991b1b}
+.vf-mc-btn.bad .k{background:#ef4444;color:#fff}
+
+.vf-kbd{text-align:center;font-size:11px;color:#94a3b8;margin-top:8px}
+.vf-summary{
+  background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:24px;
+  box-shadow:0 12px 30px rgba(15,23,42,.06);
+}
+.vf-miss-list{display:grid;gap:6px;margin:14px 0}
+.vf-miss-row{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:8px 12px;border-radius:10px;background:#fef2f2;border:1px solid #fecaca;font-size:13px;
+}
+.vf-miss-row b{color:#0f172a}
+.vf-miss-row span{color:#475569;text-align:right}
+
+@media(max-width:640px){
+  .vf-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vf-card{padding:16px 14px 18px;min-height:310px}
+  .vf-mc-grid{grid-template-columns:1fr}
+  .vf-act{padding:12px 6px;font-size:14px}
+  .vf-kbd{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -706,6 +837,7 @@ body.mode-a2 .qd-vchip.active{background:#0f766e;border-color:#0f766e}
       <button id="sideExams" class="nav-item exam-nav" data-nav="exams"><span class="nav-icon">📝</span><span class="nav-label"><strong>4 套仿真套卷</strong><small>阅读30P + 语法选择15P</small></span></button>
       <button id="sideA2Future" class="nav-item" data-nav="a2future" style="display:none"><span class="nav-icon">📝</span><span class="nav-label"><strong>阅读/写作/模考</strong><small>下学期按考纲接入</small></span></button>
       <button id="sideSkills" class="nav-item skill-nav" data-nav="skills"><span class="nav-icon">✦</span><span class="nav-label"><strong>语法速查总表</strong><small>通关点亮 · 全览开关</small></span></button>
+      <button id="sideFlash" class="nav-item" data-nav="vocabflash"><span class="nav-icon">🃏</span><span class="nav-label"><strong>A1 速刷背词</strong><small>不背单词模式 · 975词</small></span></button>
       <button id="sideWords" class="nav-item" data-nav="lexicon"><span class="nav-icon">▤</span><span class="nav-label"><strong>累计词库</strong><small>课程词 + 教材全表</small></span></button>
       <button id="sideReview" class="nav-item" data-nav="review"><span class="nav-icon">◷</span><span class="nav-label"><strong>间隔复习</strong><small>1/3/7/14天抗遗忘</small></span><span id="sideDueBadge" class="nav-badge green" style="display:none">0</span></button>
       <button id="sideMistakes" class="nav-item" data-nav="mistakes"><span class="nav-icon">↻</span><span class="nav-label"><strong>智能错题本</strong><small>错题重练+同类新题</small></span><span id="sideMisBadge" class="nav-badge hot" style="display:none">0</span></button>
@@ -728,7 +860,7 @@ body.mode-a2 .qd-vchip.active{background:#0f766e;border-color:#0f766e}
   <button class="mnav-btn" data-mnav="writing"><span>✍</span>写作</button>
   <button class="mnav-btn" data-mnav="drill"><span>⚡</span>选择</button>
   <button class="mnav-btn" data-mnav="skills"><span>✦</span>语法</button>
-  <button class="mnav-btn" data-mnav="lexicon"><span>▤</span>词库</button>
+  <button class="mnav-btn" data-mnav="vocabflash"><span>🃏</span>刷词</button>
 </nav>
 <div id="drawerMask" class="drawer-mask" data-close-qd></div>
 <aside id="quickDrawer" class="quick-drawer" aria-label="德语语法与词库速查侧边栏"></aside>
@@ -3113,11 +3245,12 @@ function loadDB() {
       dailyLog: r.dailyLog || {},
       writingDrafts: r.writingDrafts || {},
       writingScores: r.writingScores || {},
+      vocabMem: r.vocabMem && typeof r.vocabMem === 'object' ? r.vocabMem : {},
       a2: emptySubDB(r.a2),
       updatedAt: r.updatedAt || ''
     };
   } catch (e) {
-    return { days: {}, mistakes: {}, total: 0, history: [], reviews: {}, started: todayISO(), drillTotal: 0, drillRight: 0, tagStats: {}, examScores: {}, readingScores: {}, dailyLog: {}, writingDrafts: {}, writingScores: {}, a2: emptySubDB(), updatedAt: '' };
+    return { days: {}, mistakes: {}, total: 0, history: [], reviews: {}, started: todayISO(), drillTotal: 0, drillRight: 0, tagStats: {}, examScores: {}, readingScores: {}, dailyLog: {}, writingDrafts: {}, writingScores: {}, vocabMem: {}, a2: emptySubDB(), updatedAt: '' };
   }
 }
 
@@ -3177,6 +3310,7 @@ function smartMergeDB(local, remote) {
     dailyLog: { ...(remote.dailyLog || {}) },
     writingDrafts: { ...(remote.writingDrafts || {}) },
     writingScores: { ...(remote.writingScores || {}) },
+    vocabMem: { ...(remote.vocabMem || {}) },
     updatedAt: new Date().toISOString()
   };
   for (const [k, v] of Object.entries(local.days || {})) {
@@ -3211,6 +3345,16 @@ function smartMergeDB(local, remote) {
   }
   for (const [k, v] of Object.entries(local.dailyLog || {})) {
     out.dailyLog[k] = Math.max(out.dailyLog[k] || 0, v || 0);
+  }
+  for (const [k, v] of Object.entries(local.vocabMem || {})) {
+    const r = out.vocabMem[k];
+    if (!r) out.vocabMem[k] = v;
+    else {
+      const vt = v.t || '', rt = r.t || '';
+      if (vt > rt) out.vocabMem[k] = { s: v.s, w: Math.max(v.w || 0, r.w || 0), t: vt };
+      else if (vt === rt) out.vocabMem[k] = { s: Math.max(v.s || 0, r.s || 0), w: Math.max(v.w || 0, r.w || 0), t: vt };
+      else out.vocabMem[k] = { s: r.s, w: Math.max(v.w || 0, r.w || 0), t: rt };
+    }
   }
   const seenH = new Set();
   const mergedH = [...(remote.history || []), ...(local.history || [])].filter(h => {
@@ -3435,7 +3579,8 @@ let st = {
   mistakeTag: '全部',
   lastResult: null,
   showSync: false,
-  showCloudPanel: false
+  showCloudPanel: false,
+  vf: { scope: 'smart', lek: '全部', cat: '全部', size: 20, mode: 'card', quickNext: false, skipKilled: true, session: null }
 };
 let lastFocusedInput = null;
 let timerInterval = null;
@@ -3775,7 +3920,7 @@ function renderSidebar() {
   }
 
   // Toggle A1-only exam links cleanly so A2 feels focused & clutter-free
-  ['#sideReading', '#sideWriting', '#sideExams'].forEach(sel => {
+  ['#sideReading', '#sideWriting', '#sideExams', '#sideFlash'].forEach(sel => {
     const el = $(sel);
     if (el) el.style.display = isA2() ? 'none' : '';
   });
@@ -3802,6 +3947,7 @@ function renderSidebar() {
   setActive('#sideExams', st.page === 'exams' || st.page === 'examrun');
   setActive('#sideA2Future', st.page === 'a2future');
   setActive('#sideSkills', st.page === 'skills');
+  setActive('#sideFlash', st.page === 'vocabflash');
   setActive('#sideWords', st.page === 'lexicon');
   setActive('#sideReview', st.page === 'review');
   setActive('#sideMistakes', st.page === 'mistakes');
@@ -3865,7 +4011,7 @@ function renderSidebar() {
         <button class="mnav-btn" data-mnav="writing"><span>✍</span>写作</button>
         <button class="mnav-btn" data-mnav="drill"><span>⚡</span>选择</button>
         <button class="mnav-btn" data-mnav="skills"><span>✦</span>语法</button>
-        <button class="mnav-btn" data-mnav="lexicon"><span>▤</span>词库</button>`;
+        <button class="mnav-btn" data-mnav="vocabflash"><span>🃏</span>刷词</button>`;
     }
     $$('.mnav-btn', mnav).forEach(b => {
       const t = b.dataset.mnav;
@@ -3875,6 +4021,7 @@ function renderSidebar() {
         || (t === 'drill' && (st.page === 'drill' || (st.page === 'quiz' && st.quiz?.mode === 'drill')))
         || (t === 'exams' && (st.page === 'exams' || st.page === 'examrun'))
         || (t === 'skills' && st.page === 'skills')
+        || (t === 'vocabflash' && st.page === 'vocabflash')
         || (t === 'lexicon' && st.page === 'lexicon')
         || (t === 'review' && st.page === 'review')
         || (t === 'mistakes' && st.page === 'mistakes');
@@ -3896,7 +4043,7 @@ function render() {
     writing: 'SA 看图写作专项 (25P · 25min)', exams: '同济仿真模拟考', examrun: '模拟考实战',
     a2future: 'A2 阅读 / 写作 / 模考（预留）',
     skills: isA2() ? 'A2 密集语法速查 (8板块)' : 'A1 密集语法速查矩阵',
-    lexicon: isA2() ? 'A2 累计词库' : 'A1 累计词库', review: '间隔复习', mistakes: isA2() ? 'A2 错题本' : 'A1 错题本'
+    lexicon: isA2() ? 'A2 累计词库' : 'A1 累计词库', vocabflash: 'A1 速刷背词 (975词 · 不背单词模式)', review: '间隔复习', mistakes: isA2() ? 'A2 错题本' : 'A1 错题本'
   };
   const misCount = Object.keys(activeDB().mistakes).length;
   const switcherHtml = `<div class="mode-switch" role="tablist" aria-label="切换 A1 或 A2 模式">
@@ -3934,6 +4081,7 @@ function render() {
   else if (st.page === 'a2future') renderA2Future(root);
   else if (st.page === 'skills') (isA2() ? renderSkillsA2(root) : renderSkills(root));
   else if (st.page === 'lexicon') renderLexicon(root);
+  else if (st.page === 'vocabflash') renderVocabFlash(root);
   else if (st.page === 'review') renderReviewHub(root);
   else if (st.page === 'mistakes') renderMistakes(root);
 }
@@ -3958,6 +4106,7 @@ function renderHome(root) {
         <p>精准对齐 WiSe2026 考试安排：把精力全部砸在最稳提分的三块——10 套同济阅读问答与 R/F、25 分看图写作万能模板默写、15 分钟语法 4 选 1 秒杀！</p>
         <div class="hero-actions">
           <button class="btn primary" style="background:#e11d48;box-shadow:0 4px 0 #9f1239" data-cgr-set="s1">🔥 12.30 课堂 3选1 速刷 (60题)</button>
+          <button class="btn primary" style="background:#4f46e5;box-shadow:0 4px 0 #3730a3" data-nav="vocabflash">🃏 A1 速刷背词 (975词)</button>
           <button class="btn amber" data-nav="reading">📖 LV 阅读专项 (${doneReads}/10套 · 30P)</button>
           <button class="btn primary" style="background:#0284c7;box-shadow:0 4px 0 #0369a1" data-nav="writing">✍️ SA 看图写作 (25P)</button>
           <button class="btn emerald" data-gr-sprint>⚡ GR 15分钟选择题模考 (15P)</button>
@@ -5322,7 +5471,7 @@ function renderLexicon(root) {
     <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;align-items:center">
       <button class="seg-btn ${!isBook ? 'active' : ''}" data-lex-mode="course">📘 ${a2 ? '56 单元核心词' : '56 天课程词库'} (${unlockedCourseWords().length}/${activeCourseLex().length})</button>
       <button class="seg-btn ${isBook ? 'active' : ''}" data-lex-mode="book">📚 教材完整词表 ${a2 ? 'L15–28' : 'L2–14'} (${unlockedBookWords().length}/${activeVocab().length})</button>
-      ${!a2 ? `<button class="btn emerald sm" style="margin-left:auto" data-start-gender-drill>🔥 刷名词 der/die/das →</button>` : `<button class="btn emerald sm" style="margin-left:auto" data-nav="drill">⚡ 去 A2 刷题 →</button>`}
+      ${!a2 ? `<div style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap"><button class="btn primary sm" data-nav="vocabflash">🃏 不背单词式速刷 →</button><button class="btn emerald sm" data-start-gender-drill>🔥 刷名词 der/die/das →</button></div>` : `<button class="btn emerald sm" style="margin-left:auto" data-nav="drill">⚡ 去 A2 刷题 →</button>`}
     </div>
 
     <div class="lex-tools">
@@ -5353,6 +5502,412 @@ function renderLexicon(root) {
         </table>
       </div>
       ${!st.atlasPeek && unlList.length < allList.length ? `<div style="padding:14px 18px;background:#f3f4f8;color:#7e8a9e;font-size:12px">🔒 还有 <b>${allList.length - unlList.length}</b> 个词条等待解锁 —— 通关对应单元自动并入，或点上方「查表全览」临时预览。</div>` : ''}
+    </div>
+  </div>`;
+}
+
+/* ==================== A1 RAPID FLASHCARD VOCAB ("不背单词" MODE) ==================== */
+function vocabKey(w) { return `${w.lek || 'L?'}|${w.de || ''}`; }
+function getVocabMem(w) {
+  db.vocabMem = db.vocabMem || {};
+  return db.vocabMem[vocabKey(w)] || null;
+}
+function setVocabMem(w, s, addMiss = 0) {
+  db.vocabMem = db.vocabMem || {};
+  const k = vocabKey(w);
+  const old = db.vocabMem[k] || { s: 0, w: 0, t: '' };
+  db.vocabMem[k] = { s, w: (old.w || 0) + addMiss, t: todayISO() };
+}
+function formatGermanWordHtml(de) {
+  const s = String(de || '').trim();
+  const m = s.match(/^(der|die|das)\s+([\s\S]+)$/i);
+  if (m) {
+    const art = m[1].toLowerCase();
+    return `<span class="art-${art}">${safe(m[1])}</span> ${safe(m[2])}`;
+  }
+  return safe(s);
+}
+function vfShuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function vfBuildOptions(word) {
+  const all = TEXTBOOK_VOCAB;
+  const sameCat = all.filter(x => x.cat === word.cat && x.zh !== word.zh);
+  const pool = sameCat.length >= 12 ? sameCat : all.filter(x => x.zh !== word.zh);
+  const seen = new Set([word.zh]);
+  const distract = [];
+  for (const x of vfShuffle(pool)) {
+    if (!seen.has(x.zh)) {
+      seen.add(x.zh);
+      distract.push(x.zh);
+      if (distract.length === 3) break;
+    }
+  }
+  return vfShuffle([word.zh, ...distract]);
+}
+function vfStats() {
+  let kill = 0, know = 0, weak = 0, fresh = 0;
+  for (const w of TEXTBOOK_VOCAB) {
+    const m = getVocabMem(w);
+    if (!m) fresh++;
+    else if (m.s === 3) kill++;
+    else if (m.s === 2) know++;
+    else weak++;
+  }
+  return { total: TEXTBOOK_VOCAB.length, kill, know, weak, fresh };
+}
+function startVocabSession(customWords = null) {
+  const cfg = st.vf;
+  let pool = customWords ? customWords.slice() : TEXTBOOK_VOCAB.filter(w => cfg.cat === '全部' || w.cat === cfg.cat);
+  if (!customWords) {
+    if (cfg.scope === 'weak') {
+      pool = pool.filter(w => { const m = getVocabMem(w); return m && (m.s === 0 || m.s === 1); });
+    } else if (cfg.scope === 'lek') {
+      if (cfg.lek !== '全部') pool = pool.filter(w => w.lek === cfg.lek);
+      if (cfg.skipKilled) pool = pool.filter(w => getVocabMem(w)?.s !== 3);
+    } else if (cfg.scope === 'smart') {
+      const weakList = vfShuffle(pool.filter(w => { const m = getVocabMem(w); return m && (m.s === 0 || m.s === 1); }));
+      const freshList = vfShuffle(pool.filter(w => !getVocabMem(w)));
+      const knowList = vfShuffle(pool.filter(w => getVocabMem(w)?.s === 2));
+      pool = [...weakList, ...freshList, ...knowList];
+    } else {
+      if (cfg.skipKilled) pool = pool.filter(w => getVocabMem(w)?.s !== 3);
+      pool = vfShuffle(pool);
+    }
+    if (cfg.scope !== 'smart') pool = vfShuffle(pool);
+    if (cfg.size > 0) pool = pool.slice(0, cfg.size);
+  }
+  if (!pool.length) {
+    toast(cfg.scope === 'weak' ? '当前没有生词/模糊词！先去「智能刷词」过一组吧' : '筛选条件下没有词条，请放宽条件');
+    return;
+  }
+  const queue = pool.map(w => ({ w, key: vocabKey(w), need: 1, misses: 0 }));
+  cfg.session = {
+    total: queue.length,
+    queue,
+    graduated: 0,
+    missedMap: {},
+    revealed: false,
+    lastJudge: '',
+    lastItem: null,
+    mcOpts: cfg.mode === 'mc' ? vfBuildOptions(queue[0].w) : null,
+    mcPicked: null,
+    done: false
+  };
+  render(); scrollTo(0, 0);
+}
+function vfPrepareCurrent() {
+  const ss = st.vf.session;
+  if (!ss) return;
+  ss.revealed = false;
+  ss.lastJudge = '';
+  ss.lastItem = null;
+  ss.mcPicked = null;
+  if (!ss.queue.length) {
+    ss.done = true;
+    ss.mcOpts = null;
+  } else {
+    ss.mcOpts = st.vf.mode === 'mc' ? vfBuildOptions(ss.queue[0].w) : null;
+  }
+}
+function vfNextWord() {
+  const ss = st.vf.session;
+  if (!ss || ss.done) return;
+  vfPrepareCurrent();
+  render();
+}
+function vfJudge(action) {
+  const ss = st.vf.session;
+  if (!ss || ss.done || !ss.queue.length || ss.revealed) return;
+  const item = ss.queue.shift();
+  const w = item.w;
+  const old = getVocabMem(w);
+
+  if (action === 'kill') {
+    setVocabMem(w, 3, 0);
+    ss.graduated++;
+    bumpToday(1);
+    save();
+    vfPrepareCurrent();
+    toast(`✂️ 已斩掉「${w.de}」`);
+    render();
+    return;
+  }
+  if (action === 'know') {
+    item.need--;
+    if (item.need <= 0) {
+      setVocabMem(w, item.misses > 0 ? 1 : Math.max(old?.s || 0, 2), 0);
+      ss.graduated++;
+    } else {
+      ss.queue.splice(Math.min(ss.queue.length, 4), 0, item);
+    }
+    bumpToday(1);
+    save();
+    if (st.vf.quickNext) {
+      vfPrepareCurrent();
+      render();
+      return;
+    }
+    ss.revealed = true;
+    ss.lastJudge = 'know';
+    ss.lastItem = { ...item, graduated: item.need <= 0 };
+    render();
+    return;
+  }
+  if (action === 'fuzzy') {
+    item.need = Math.max(item.need, 1);
+    setVocabMem(w, 1, 0);
+    ss.missedMap[item.key] = w;
+    ss.queue.splice(Math.min(ss.queue.length, 4), 0, item);
+    save();
+    ss.revealed = true;
+    ss.lastJudge = 'fuzzy';
+    ss.lastItem = item;
+    render();
+    return;
+  }
+  if (action === 'forgot') {
+    item.need = 2;
+    item.misses++;
+    setVocabMem(w, 0, 1);
+    ss.missedMap[item.key] = w;
+    ss.queue.splice(Math.min(ss.queue.length, 2), 0, item);
+    save();
+    ss.revealed = true;
+    ss.lastJudge = 'forgot';
+    ss.lastItem = item;
+    render();
+  }
+}
+function vfUndoKnow() {
+  const ss = st.vf.session;
+  if (!ss || !ss.revealed || ss.lastJudge !== 'know' || !ss.lastItem) return;
+  const it = ss.lastItem;
+  if (it.graduated) {
+    ss.graduated = Math.max(0, ss.graduated - 1);
+  } else {
+    const idx = ss.queue.findIndex(x => x.key === it.key);
+    if (idx >= 0) ss.queue.splice(idx, 1);
+  }
+  const reItem = { w: it.w, key: it.key, need: 2, misses: it.misses + 1 };
+  setVocabMem(it.w, 0, 1);
+  ss.missedMap[it.key] = it.w;
+  ss.queue.splice(Math.min(ss.queue.length, 2), 0, reItem);
+  ss.lastJudge = 'forgot';
+  ss.lastItem = reItem;
+  save();
+  toast('已改为「不认识」，稍后回炉重背！');
+  render();
+}
+function vfPickMC(opt) {
+  const ss = st.vf.session;
+  if (!ss || ss.done || !ss.queue.length || ss.revealed) return;
+  const item = ss.queue.shift();
+  const w = item.w;
+  const ok = opt === w.zh;
+  ss.mcPicked = opt;
+  ss.revealed = true;
+  if (ok) {
+    item.need--;
+    if (item.need <= 0) {
+      const old = getVocabMem(w);
+      setVocabMem(w, item.misses > 0 ? 1 : Math.max(old?.s || 0, 2), 0);
+      ss.graduated++;
+    } else {
+      ss.queue.splice(Math.min(ss.queue.length, 4), 0, item);
+    }
+    ss.lastJudge = 'know';
+    ss.lastItem = { ...item, graduated: item.need <= 0 };
+    bumpToday(1);
+    save();
+    render();
+    if (st.vf.quickNext) {
+      setTimeout(() => {
+        if (st.page === 'vocabflash' && st.vf.session === ss && ss.revealed && ss.lastJudge === 'know') vfNextWord();
+      }, 420);
+    }
+  } else {
+    item.need = 2;
+    item.misses++;
+    setVocabMem(w, 0, 1);
+    ss.missedMap[item.key] = w;
+    ss.queue.splice(Math.min(ss.queue.length, 2), 0, item);
+    ss.lastJudge = 'forgot';
+    ss.lastItem = item;
+    save();
+    render();
+  }
+}
+
+function renderVocabFlash(root) {
+  const cfg = st.vf;
+  const ss = cfg.session;
+  const stats = vfStats();
+  const leks = ['全部', ...Array.from({ length: 13 }, (_, i) => `L${i + 2}`)];
+  const cats = ['全部', '名词', '动词', '形容词/副词', '介词', '其他'];
+
+  if (ss && ss.done) {
+    const missed = Object.values(ss.missedMap);
+    const acc = ss.total ? Math.round(Math.max(0, ss.total - missed.length) / ss.total * 100) : 100;
+    root.innerHTML = `<div class="shell vf-wrap">
+      <div class="vf-summary">
+        <div class="eyebrow" style="color:#059669">SESSION COMPLETE · 本组已刷完</div>
+        <h2 style="margin:6px 0 8px;font-size:24px">🎉 完成 ${ss.total} 个 A1 词！一次认识率 ${acc}%</h2>
+        <p style="margin:0 0 14px;font-size:13px;color:var(--muted)">已同步保存记忆进度（熟悉 ${stats.know} · 已斩 ${stats.kill} · 生词/模糊 ${stats.weak} · 未背 ${stats.fresh}）。</p>
+        ${missed.length ? `
+          <div style="font-size:13px;font-weight:850;color:#991b1b;margin-top:10px">本组卡壳 / 回炉过的词（${missed.length} 个）：</div>
+          <div class="vf-miss-list">${missed.map(w => `<div class="vf-miss-row"><b lang="de">${formatGermanWordHtml(w.de)}</b><span>${safe(w.zh)}</span></div>`).join('')}</div>`
+          : `<div style="padding:12px 14px;border-radius:12px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;font-size:13.5px;font-weight:800;margin:12px 0">全组一遍过！可以立刻开下一组冲刺！</div>`}
+        <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:18px">
+          ${missed.length ? `<button type="button" class="btn primary" style="background:#e11d48;box-shadow:0 4px 0 #9f1239" data-vf-redo-missed>🔥 只重刷这 ${missed.length} 个生词</button>` : ''}
+          <button type="button" class="btn emerald" data-vf-start>▶ 立刻开下一组 (${cfg.size || '全部'} 词)</button>
+          <button type="button" class="btn secondary" data-vf-back>返回设置</button>
+        </div>
+      </div>
+    </div>`;
+    return;
+  }
+
+  if (ss && ss.queue.length) {
+    const cur = ss.revealed && ss.lastItem ? ss.lastItem : ss.queue[0];
+    const w = cur.w;
+    const pct = ss.total ? Math.round(ss.graduated / ss.total * 100) : 0;
+    const requeued = Object.keys(ss.missedMap).length;
+    const mem = getVocabMem(w);
+    const dotCount = mem?.s >= 2 ? 3 : mem?.s === 1 ? 2 : mem ? 1 : 0;
+    const judgeTip = ss.lastJudge === 'know'
+      ? (cur.graduated ? '✓ 本词已通过，已记为熟悉' : '✓ 已答对一次，稍后再确认一次')
+      : ss.lastJudge === 'fuzzy' ? '↻ 已标记模糊，4 个词后再出现'
+      : ss.lastJudge === 'forgot' ? '↻ 已加入生词，2 个词后立刻回炉（需连续认识 2 次）' : '';
+
+    root.innerHTML = `<div class="shell vf-wrap">
+      <div class="vf-prog-bar">
+        <button type="button" class="btn secondary sm" data-vf-back>‹ 返回设置</button>
+        <span>本组进度 <b>${ss.graduated} / ${ss.total}</b>${requeued ? ` · <span style="color:#d97706">回炉 ${requeued}</span>` : ''}</span>
+        <button type="button" class="vf-toggle ${cfg.quickNext ? 'on' : ''}" data-vf-quick>${cfg.quickNext ? '⚡ 极速连刷：开' : '⚡ 极速连刷：关'}</button>
+      </div>
+      <div class="vf-prog-track"><i style="width:${pct}%"></i></div>
+
+      <div class="vf-card">
+        <div class="vf-card-meta">
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+            <span class="tag-pill purple">${safe(w.lek || 'A1')}</span>
+            <span class="tag-pill">${safe(w.cat || '')}</span>
+            ${mem?.s === 0 ? `<span class="tag-pill" style="background:#fee2e2;color:#991b1b">生词</span>` : mem?.s === 1 ? `<span class="tag-pill amber">模糊</span>` : ''}
+          </div>
+          <div style="display:flex;align-items:center">
+            <span class="vf-dots" title="熟悉度">${[0,1,2].map(i => `<i class="vf-dot ${i < dotCount ? (mem?.s === 1 ? 'warn' : 'on') : ''}"></i>`).join('')}</span>
+            ${!ss.revealed ? `<button type="button" class="vf-kill-btn" data-vf-judge="kill">✂️ 斩掉</button>` : ''}
+          </div>
+        </div>
+
+        <div class="vf-center">
+          <div class="vf-word" lang="de">${formatGermanWordHtml(w.de)}</div>
+          ${w.ipa ? `<div class="vf-ipa">${safe(w.ipa)}</div>` : ''}
+          ${w.cat === '名词' && /^(der|die|das)\s+/i.test(w.de || '') ? `<div class="vf-art-legend"><span style="color:#2563eb">● der 阳</span><span style="color:#e11d48">● die 阴</span><span style="color:#059669">● das 中</span></div>` : ''}
+
+          ${ss.revealed ? `<div class="vf-reveal ${ss.lastJudge}">
+            <div class="vf-zh">${safe(w.zh)}</div>
+            ${w.meta ? `<div class="vf-meta">${safe(w.meta)}</div>` : ''}
+            ${judgeTip ? `<div class="vf-requeue-badge">${judgeTip}</div>` : ''}
+          </div>` : ''}
+        </div>
+
+        <div>
+          ${cfg.mode === 'mc' && ss.mcOpts ? `
+            <div class="vf-mc-grid">
+              ${ss.mcOpts.map((opt, idx) => {
+                let cls = '';
+                if (ss.revealed) {
+                  if (opt === w.zh) cls = 'ok';
+                  else if (opt === ss.mcPicked) cls = 'bad';
+                }
+                return `<button type="button" class="vf-mc-btn ${cls}" data-vf-mc="${safe(opt)}" ${ss.revealed ? 'disabled' : ''}><span class="k">${idx + 1}</span><span>${safe(opt)}</span></button>`;
+              }).join('')}
+            </div>
+            ${ss.revealed ? `<div class="vf-next-row" style="margin-top:12px">
+              <span style="font-size:12px;color:var(--muted)">${ss.lastJudge === 'know' ? '答对了！' : '已记入生词，稍后重测'}</span>
+              <button type="button" class="btn primary" data-vf-next>下一词 →</button>
+            </div>` : `<div class="vf-kbd">键盘快捷键：1–4 秒选 · 0 斩掉 · ESC/点返回</div>`}
+          ` : (!ss.revealed ? `
+            <div class="vf-act-grid">
+              <button type="button" class="vf-act know" data-vf-judge="know"><span>认识</span><small>键 1</small></button>
+              <button type="button" class="vf-act fuzzy" data-vf-judge="fuzzy"><span>模糊</span><small>键 2</small></button>
+              <button type="button" class="vf-act forgot" data-vf-judge="forgot"><span>不认识</span><small>键 3</small></button>
+            </div>
+            <div class="vf-kbd">快捷键：1 认识 · 2 模糊 · 3 不认识 · 0 斩掉 · Space 偷看释义</div>
+          ` : `
+            <div class="vf-next-row">
+              ${ss.lastJudge === 'know' ? `<button type="button" class="btn secondary sm" data-vf-undo-know>😅 其实记错了 → 回炉</button>` : `<button type="button" class="vf-kill-btn" data-vf-kill-cur>✂️ 太熟了斩掉</button>`}
+              <button type="button" class="btn primary" style="min-width:140px" data-vf-next>下一词 →</button>
+            </div>
+            <div class="vf-kbd">快捷键：Space / Enter 下一词${ss.lastJudge === 'know' ? ' · R 撤回回炉' : ''}</div>
+          `)}
+        </div>
+      </div>
+    </div>`;
+    return;
+  }
+
+  // Setup screen
+  root.innerHTML = `<div class="shell vf-wrap">
+    <div class="vf-head">
+      <div>
+        <div class="eyebrow" style="color:#4f46e5">A1 VOCAB FLASH · 《新求精 A1》L2–L14 全册 ${stats.total} 词</div>
+        <h1>🃏 A1 速刷背词（不背单词模式 · 纯视觉免听力）</h1>
+      </div>
+      <button type="button" class="btn secondary sm" data-nav="lexicon">查看完整词表 ▤</button>
+    </div>
+
+    <div class="vf-stats">
+      <div class="vf-stat kill"><b>${stats.kill}</b><small>已斩（跳过）</small></div>
+      <div class="vf-stat know"><b>${stats.know}</b><small>已熟悉</small></div>
+      <div class="vf-stat weak"><b>${stats.weak}</b><small>生词 / 模糊</small></div>
+      <div class="vf-stat new"><b>${stats.fresh}</b><small>未背新词</small></div>
+    </div>
+
+    <div class="vf-setup">
+      <div class="vf-opt-row">
+        <span class="vf-opt-label">记忆模式</span>
+        <button type="button" class="seg-btn ${cfg.mode === 'card' ? 'active' : ''}" data-vf-mode="card">🃏 记忆卡（认识/模糊/不认识）</button>
+        <button type="button" class="seg-btn ${cfg.mode === 'mc' ? 'active' : ''}" data-vf-mode="mc">🎯 4选1 速测（看德选汉）</button>
+      </div>
+      <div class="vf-opt-row">
+        <span class="vf-opt-label">刷词范围</span>
+        <button type="button" class="seg-btn ${cfg.scope === 'smart' ? 'active' : ''}" data-vf-scope="smart">🔥 智能（生词+未背优先）</button>
+        <button type="button" class="seg-btn ${cfg.scope === 'weak' ? 'active' : ''}" data-vf-scope="weak">↻ 只刷生词/模糊 (${stats.weak})</button>
+        <button type="button" class="seg-btn ${cfg.scope === 'lek' ? 'active' : ''}" data-vf-scope="lek">按课次 L2–L14</button>
+        <button type="button" class="seg-btn ${cfg.scope === 'all' ? 'active' : ''}" data-vf-scope="all">全词表随机</button>
+      </div>
+      ${cfg.scope === 'lek' ? `<div class="vf-opt-row">
+        <span class="vf-opt-label">选择课次</span>
+        <select id="vfLekSel" style="border:1.5px solid #d5dce9;border-radius:9px;padding:6px 10px;font-size:13px;font-weight:750">
+          ${leks.map(k => `<option value="${k}" ${cfg.lek === k ? 'selected' : ''}>${k === '全部' ? '全部课次 (L2–L14)' : k}</option>`).join('')}
+        </select>
+      </div>` : ''}
+      <div class="vf-opt-row">
+        <span class="vf-opt-label">词性筛选</span>
+        ${cats.map(c => `<button type="button" class="seg-btn ${cfg.cat === c ? 'active' : ''}" data-vf-cat="${c}">${c}</button>`).join('')}
+      </div>
+      <div class="vf-opt-row">
+        <span class="vf-opt-label">每组词数</span>
+        ${[[15,'15 词'],[20,'20 词'],[30,'30 词'],[50,'50 词'],[0,'全部']].map(([n, lb]) => `<button type="button" class="seg-btn ${cfg.size === n ? 'active' : ''}" data-vf-size="${n}">${lb}</button>`).join('')}
+      </div>
+      <div class="vf-opt-row" style="justify-content:space-between;padding-top:4px;border-top:1px solid #f1f5f9">
+        <button type="button" class="vf-toggle ${cfg.quickNext ? 'on' : ''}" data-vf-quick>${cfg.quickNext ? '⚡ 极速连刷已开：点认识秒切下一词' : '⚡ 极速连刷：关（点认识先核对释义）'}</button>
+        <button type="button" class="btn ghost sm" data-vf-reset-mem>重置背词记录</button>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px">
+        <button type="button" class="btn primary wide" style="min-height:48px;font-size:15.5px;background:linear-gradient(135deg,#4f46e5,#2563eb);box-shadow:0 4px 0 #3730a3" data-vf-start>🚀 开始速刷这一组 →</button>
+      </div>
+      <div style="font-size:12px;color:var(--muted);line-height:1.6">
+        💡 <b>颜色记忆法</b>：名词开头自动三色标注（<b style="color:#2563eb">der 阳性</b> · <b style="color:#e11d48">die 阴性</b> · <b style="color:#059669">das 中性</b>）。点「不认识」会 2 个词后立刻回炉，必须连续答对 2 次才算过关！背词记录自动随 Gist 同步到 Mac / iPad。
+      </div>
     </div>
   </div>`;
 }
@@ -6041,6 +6596,7 @@ document.addEventListener('input', (e) => {
 document.addEventListener('change', async (e) => {
   const el = e.target;
   if (el.id === 'lexLekSel') { if (isA2()) st.a2LexLek = el.value; else st.lexLek = el.value; render(); return; }
+  if (el.id === 'vfLekSel') { st.vf.lek = el.value; render(); return; }
   if (el.id === 'importFile') {
     const f = el.files?.[0];
     if (!f) return;
@@ -6057,6 +6613,31 @@ document.addEventListener('change', async (e) => {
 
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && qd.open) { qd.open = false; renderQuickDrawer(); return; }
+  if (st.page === 'vocabflash' && !qd.open && st.vf.session && !st.vf.session.done) {
+    const tag = (e.target && e.target.tagName) || '';
+    if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
+      const ss = st.vf.session;
+      if (st.vf.mode === 'mc') {
+        if (!ss.revealed && ['1','2','3','4'].includes(e.key) && ss.mcOpts) {
+          const opt = ss.mcOpts[Number(e.key) - 1];
+          if (opt !== undefined) { e.preventDefault(); vfPickMC(opt); return; }
+        }
+        if (!ss.revealed && e.key === '0') { e.preventDefault(); vfJudge('kill'); return; }
+        if (ss.revealed && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); vfNextWord(); return; }
+      } else {
+        if (!ss.revealed) {
+          if (e.key === '1') { e.preventDefault(); vfJudge('know'); return; }
+          if (e.key === '2') { e.preventDefault(); vfJudge('fuzzy'); return; }
+          if (e.key === '3') { e.preventDefault(); vfJudge('forgot'); return; }
+          if (e.key === '0') { e.preventDefault(); vfJudge('kill'); return; }
+          if (e.key === ' ') { e.preventDefault(); vfJudge('fuzzy'); return; }
+        } else {
+          if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); vfNextWord(); return; }
+          if ((e.key === 'r' || e.key === 'R' || e.key === 'Backspace') && ss.lastJudge === 'know') { e.preventDefault(); vfUndoKnow(); return; }
+        }
+      }
+    }
+  }
   if (e.key === 'Enter' && st.page === 'quiz') {
     if (e.target.matches('#fillInput')) { e.preventDefault(); handleCheck(); }
     else if (e.target.matches('.quiz-blank')) {
@@ -6474,7 +7055,42 @@ document.addEventListener('click', (e) => {
     return;
   }
 
-  // Grammar Atlas & Lexicon
+  // Grammar Atlas & Lexicon & Rapid Vocab Flashcards
+  if (el.dataset.vfMode) { st.vf.mode = el.dataset.vfMode; render(); return; }
+  if (el.dataset.vfScope) { st.vf.scope = el.dataset.vfScope; render(); return; }
+  if (el.dataset.vfCat) { st.vf.cat = el.dataset.vfCat; render(); return; }
+  if (el.dataset.vfSize !== undefined) { st.vf.size = Number(el.dataset.vfSize); render(); return; }
+  if (el.matches('[data-vf-quick]')) { st.vf.quickNext = !st.vf.quickNext; render(); return; }
+  if (el.matches('[data-vf-start]')) { startVocabSession(); return; }
+  if (el.matches('[data-vf-back]')) { st.vf.session = null; render(); scrollTo(0, 0); return; }
+  if (el.matches('[data-vf-redo-missed]')) {
+    const missed = Object.values(st.vf.session?.missedMap || {});
+    startVocabSession(missed); return;
+  }
+  if (el.dataset.vfJudge) { vfJudge(el.dataset.vfJudge); return; }
+  if (el.matches('[data-vf-kill-cur]')) {
+    const ss = st.vf.session;
+    const it = ss?.lastItem;
+    if (it) {
+      setVocabMem(it.w, 3, 0);
+      const idx = ss.queue.findIndex(x => x.key === it.key);
+      if (idx >= 0) ss.queue.splice(idx, 1);
+      if (!it.graduated) ss.graduated++;
+      save();
+      toast(`✂️ 已斩掉「${it.w.de}」`);
+      vfNextWord();
+    }
+    return;
+  }
+  if (el.matches('[data-vf-undo-know]')) { vfUndoKnow(); return; }
+  if (el.matches('[data-vf-next]')) { vfNextWord(); return; }
+  if (el.dataset.vfMc !== undefined) { vfPickMC(el.dataset.vfMc); return; }
+  if (el.matches('[data-vf-reset-mem]')) {
+    if (confirm('确定清空全部 A1 背词进度（包括已斩词和生词本）？')) {
+      db.vocabMem = {}; save(); render(); toast('已重置 A1 背词记录');
+    }
+    return;
+  }
   if (el.dataset.atlasTab) { st.atlasTab = el.dataset.atlasTab; render(); return; }
   if (el.dataset.a2AtlasTab) { st.a2AtlasTab = el.dataset.a2AtlasTab; render(); return; }
   if (el.dataset.poss) { st.atlasPoss = el.dataset.poss; render(); return; }
